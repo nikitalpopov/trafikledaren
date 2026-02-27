@@ -1,0 +1,25 @@
+<div class="map-card">
+  <div class="map-header">
+    <img src="assets/icons/map.svg" width="16" height="16" alt="" />
+    <span>Station preview</span>
+    @if (site()) {
+      <span class="map-site-name">{{ site()!.name }}</span>
+    }
+  </div>
+
+  <div class="map-wrap">
+    <div #mapContainer class="map-container"></div>
+
+    @if (!site()) {
+      <div class="map-empty">
+        <img src="assets/icons/pin.svg" width="24" height="24" alt="" />
+        Select a station to preview its location
+      </div>
+    } @else if (site()?.lat == null) {
+      <div class="map-empty">
+        <img src="assets/icons/info.svg" width="24" height="24" alt="" />
+        No coordinates available for this station
+      </div>
+    }
+  </div>
+</div>

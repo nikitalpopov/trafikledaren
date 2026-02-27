@@ -1,0 +1,118 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+input,
+select,
+button,
+textarea {
+  font-family: inherit;
+}
+
+:root {
+  --bg: #000;
+  --surface: #050a05;
+  --surface-raised: #0a110a;
+  --border: #1a3a1a;
+  --border-focus: #00ff41;
+  --text-primary: #c8ffc8;
+  --text-secondary: #4d8a4d;
+  --text-disabled: #1e3d1e;
+  --accent: #00ff41;
+  --accent-hover: #39ff14;
+  --success: #00ff41;
+  --error: #ff4444;
+  --warning: #ffaa00;
+  --radius: 2px;
+  --radius-lg: 3px;
+  --font-mono: 'Courier New', Courier, monospace;
+  --glow-sm: 0 0 6px var(--accent);
+  --glow-md: 0 0 10px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* CRT scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 255, 65, 0.018) 3px,
+    rgba(0, 255, 65, 0.018) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s,
+    color 0.1s;
+  white-space: nowrap;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+
+    &:not(:disabled):hover {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      box-shadow: var(--glow-md);
+    }
+  }
+
+  &.btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border);
+  }
+
+  &.btn-danger {
+    background: transparent;
+    color: var(--error);
+    border-color: color-mix(in srgb, var(--error) 50%, transparent);
+
+    &:not(:disabled):hover {
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      box-shadow: 0 0 8px var(--error);
+    }
+  }
+}

@@ -1,0 +1,15 @@
+/// Uppercase monospace label — used for section headings, field labels, status text.
+@mixin mono-label($size: 0.75rem, $color: var(--text-secondary)) {
+  font-size: $size;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color;
+}
+
+/// Raised surface panel — shared by cards and the map container.
+@mixin surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}

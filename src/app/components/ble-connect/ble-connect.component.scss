@@ -1,0 +1,115 @@
+@use '../../../styles/mixins' as *;
+
+.unsupported-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  letter-spacing: 0.03em;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.connect-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  @include mono-label(0.875rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    flex-shrink: 0;
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .label {
+    color: var(--text-secondary);
+  }
+
+  &.connected {
+    .dot {
+      background: var(--success);
+      box-shadow: var(--glow-sm);
+    }
+
+    .label {
+      color: var(--success);
+      text-shadow: var(--glow-sm);
+    }
+  }
+
+  &.connecting {
+    .dot {
+      background: var(--warning);
+      animation: blink 0.8s step-end infinite;
+    }
+
+    .label {
+      color: var(--warning);
+    }
+  }
+
+  &.disconnected {
+    .dot {
+      background: var(--text-disabled);
+    }
+  }
+}
+
+.device-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0 0.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.device-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.device-id {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 18ch;
+  cursor: default;
+}
+
+.connect-error {
+  font-size: 0.875rem;
+  color: var(--error);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

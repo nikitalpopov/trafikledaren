@@ -1,0 +1,151 @@
+<div class="settings-grid">
+  <!-- Location card -->
+  <div class="card" [class.card--disabled]="!ble.isConnected()">
+    <div class="card-header">
+      <div class="card-title">
+        <img src="assets/icons/pin.svg" width="18" height="18" alt="" />
+        <h2>Location</h2>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="field" [class.field--loading]="trafiklab.sites.isLoading()">
+        <label for="station">Station</label>
+        <select
+          id="station"
+          [ngModel]="station()"
+          (ngModelChange)="station.set($event)"
+          [disabled]="!ble.isConnected() || trafiklab.sites.isLoading()"
+        >
+          <option [ngValue]="null" disabled hidden>
+            @if (trafiklab.sites.isLoading()) {
+              Loading stations…
+            } @else if (trafiklab.sites.error()) {
+              Failed to load stations
+            } @else {
+              Select a station…
+            }
+          </option>
+
+          @for (site of trafiklab.sortedSites(); track site.id) {
+            <option [ngValue]="site.id">{{ site.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="direction">Direction</label>
+        <select
+          id="direction"
+          [ngModel]="direction()"
+          (ngModelChange)="direction.set($event)"
+          [disabled]="!ble.isConnected()"
+        >
+          @for (d of directions; track d.value) {
+            <option [ngValue]="d.value">{{ d.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="transport-mode">Transport mode</label>
+        <select
+          id="transport-mode"
+          [ngModel]="transportMode()"
+          (ngModelChange)="transportMode.set($event)"
+          [disabled]="!ble.isConnected()"
+        >
+          @for (t of transportModes; track t.value) {
+            <option [ngValue]="t.value">{{ t.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="write-feedback" [class]="locationStatus()">
+        @if (locationStatus() === 'success') {
+          <span>Written successfully</span>
+        } @else if (locationStatus() === 'error') {
+          <span>{{ locationError() }}</span>
+        }
+      </div>
+      <button
+        class="btn btn-primary"
+        (click)="writeLocation()"
+        [disabled]="!ble.isConnected() || station() === null || locationStatus() === 'writing'"
+      >
+        @if (locationStatus() === 'writing') {
+          Writing…
+        } @else {
+          Write
+        }
+      </button>
+    </div>
+  </div>
+
+  <!-- WiFi card -->
+  <div class="card" [class.card--disabled]="!ble.isConnected()">
+    <div class="card-header">
+      <div class="card-title">
+        <img src="assets/icons/wifi.svg" width="18" height="18" alt="" />
+        <h2>WiFi</h2>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="field">
+        <label for="ssid">SSID</label>
+        <input
+          id="ssid"
+          type="text"
+          [ngModel]="ssid()"
+          (ngModelChange)="ssid.set($event)"
+          [disabled]="!ble.isConnected()"
+          placeholder="Network name"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          [disabled]="!ble.isConnected()"
+          placeholder="••••••••"
+          autocomplete="new-password"
+        />
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="write-feedback" [class]="wifiStatus()">
+        @if (wifiStatus() === 'success') {
+          <span>Written successfully</span>
+        } @else if (wifiStatus() === 'error') {
+          <span>{{ wifiError() }}</span>
+        }
+      </div>
+      <button
+        class="btn btn-primary"
+        (click)="writeWifi()"
+        [disabled]="!ble.isConnected() || wifiStatus() === 'writing'"
+      >
+        @if (wifiStatus() === 'writing') {
+          Writing…
+        } @else {
+          Write
+        }
+      </button>
+    </div>
+  </div>
+</div>
+
+@if (!ble.isConnected()) {
+  <p class="not-connected-hint">Connect to your device to configure settings.</p>
+}
+
+<app-map [site]="selectedSite()" />

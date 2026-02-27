@@ -1,0 +1,33 @@
+@if (!ble.isSupported) {
+  <div class="unsupported-banner">
+    <img src="assets/icons/warning.svg" width="16" height="16" alt="" />
+    Web Bluetooth is not available. Open this page over <strong>HTTPS</strong> or on
+    <strong>localhost</strong>.
+  </div>
+} @else {
+  <div class="connect-bar">
+    <div class="status" [class]="ble.connectionState()">
+      <span class="dot"></span>
+      <span class="label">{{ ble.connectionState() }}</span>
+    </div>
+
+    @if (ble.connectionState() === 'connected') {
+      <div class="device-info">
+        <span class="device-name">{{ ble.deviceName() ?? 'Unknown device' }}</span>
+        <span class="device-id" [title]="ble.deviceId()!">ID: {{ ble.deviceId() }}</span>
+      </div>
+    }
+
+    @if (ble.connectionState() === 'disconnected') {
+      <button class="btn btn-primary" (click)="connect()">Connect</button>
+    } @else if (ble.connectionState() === 'connecting') {
+      <button class="btn btn-secondary" disabled>Connecting…</button>
+    } @else if (ble.connectionState() === 'connected') {
+      <button class="btn btn-danger" (click)="disconnect()">Disconnect</button>
+    }
+
+    @if (connectError()) {
+      <span class="connect-error">{{ connectError() }}</span>
+    }
+  </div>
+}

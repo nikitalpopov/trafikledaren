@@ -1,0 +1,86 @@
+@use '../../../styles/mixins' as *;
+
+.map-card {
+  @include surface-card;
+  overflow: hidden;
+  margin-top: 1.25rem;
+}
+
+.map-header {
+  @include mono-label(0.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-site-name {
+  color: var(--text-primary);
+  margin-left: auto;
+  font-size: 0.875rem;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+.map-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: var(--text-disabled);
+  background: var(--surface);
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+
+  img {
+    opacity: 0.4;
+  }
+}
+
+/* Marker dots — referenced from component TS via className */
+:host ::ng-deep {
+  .map-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dot-color);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 8px var(--dot-color);
+    cursor: default;
+  }
+
+  .map-dot--pulse {
+    animation: map-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes map-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px var(--dot-color);
+  }
+  50% {
+    box-shadow:
+      0 0 16px var(--dot-color),
+      0 0 28px color-mix(in srgb, var(--dot-color) 40%, transparent);
+  }
+}
