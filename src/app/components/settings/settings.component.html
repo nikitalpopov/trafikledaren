@@ -148,4 +148,6 @@
   <p class="not-connected-hint">Connect to your device to configure settings.</p>
 }
 
-<app-map [site]="selectedSite()" />
+@defer {
+  <app-map [site]="selectedSite()" />
+}
