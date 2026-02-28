@@ -4,7 +4,7 @@ declare interface Env {
   // Replace the following with your own environment variables.
   // Example: NGX_VERSION: string;
   // [key: string]: unknown
-  NG_APP_MAPBOX_TOKEN: string
+  // NG_APP_MAPBOX_TOKEN: string
 }
 
 // Choose how to access the environment variables.

@@ -1,6 +1,6 @@
 import type { ElementRef, OnDestroy } from '@angular/core'
 import { Component, effect, inject, input, signal, untracked, viewChild } from '@angular/core'
-import mapboxgl from 'mapbox-gl'
+import maplibregl from 'maplibre-gl'
 import type { SLSite } from '../../../trafiklab'
 import { GeolocationService } from '../../services/geolocation.service'
 
@@ -15,9 +15,9 @@ export class MapComponent implements OnDestroy {
   private readonly geo = inject(GeolocationService)
   private readonly mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer')
 
-  private map: mapboxgl.Map | undefined
-  private siteMarker: mapboxgl.Marker | undefined
-  private userMarker: mapboxgl.Marker | undefined
+  private map: maplibregl.Map | undefined
+  private siteMarker: maplibregl.Marker | undefined
+  private userMarker: maplibregl.Marker | undefined
 
   private readonly mapReady = signal(false)
 
@@ -49,16 +49,15 @@ export class MapComponent implements OnDestroy {
     const el = this.mapContainer()?.nativeElement
     if (!el) return
 
-    mapboxgl.accessToken = import.meta.env['NG_APP_MAPBOX_TOKEN']
-    this.map = new mapboxgl.Map({
+    this.map = new maplibregl.Map({
       container: el,
-      style: 'mapbox://styles/mapbox/dark-v11',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: [18.0686, 59.3293],
       zoom: 10,
       attributionControl: false,
     })
 
-    this.map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-left')
+    this.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
 
     this.map.on('load', () => this.mapReady.set(true))
   }
@@ -72,9 +71,9 @@ export class MapComponent implements OnDestroy {
         this.siteMarker.setLngLat(lngLat)
         this.siteMarker.getPopup()?.setText(site.name)
       } else {
-        this.siteMarker = new mapboxgl.Marker({ element: this.createDot('var(--accent)') })
+        this.siteMarker = new maplibregl.Marker({ element: this.createDot('var(--accent)') })
           .setLngLat(lngLat)
-          .setPopup(new mapboxgl.Popup({ offset: 10 }).setText(site.name))
+          .setPopup(new maplibregl.Popup({ offset: 10 }).setText(site.name))
           .addTo(map)
       }
     } else {
@@ -86,7 +85,7 @@ export class MapComponent implements OnDestroy {
       if (this.userMarker) {
         this.userMarker.setLngLat(userCoords)
       } else {
-        this.userMarker = new mapboxgl.Marker({ element: this.createDot('var(--success)', true) })
+        this.userMarker = new maplibregl.Marker({ element: this.createDot('var(--success)', true) })
           .setLngLat(userCoords)
           .addTo(map)
       }
@@ -103,7 +102,7 @@ export class MapComponent implements OnDestroy {
 
     if (siteCoords) {
       if (userCoords) {
-        const bounds = new mapboxgl.LngLatBounds()
+        const bounds = new maplibregl.LngLatBounds()
         bounds.extend(siteCoords)
         bounds.extend(userCoords)
         map.fitBounds(bounds, { padding: 64, maxZoom: 15, duration: 800 })
